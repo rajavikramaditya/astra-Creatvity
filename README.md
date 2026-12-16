@@ -1,13 +1,17 @@
-# Afterform
+# AFTER ALL · Beauty in Every Dimension
 
-An original digital studio concept built with Next.js App Router, TypeScript, React and Tailwind CSS. The three self-initiated projects, brand and studio imagery are fictional. The artwork was generated for this site and delivered as WebP and a silent 18-second H.264 montage.
+Next.js App Router, React, TypeScript, Tailwind and Three.js. Use Node.js 22 or 24. Run `npm ci`, `npm run dev` and open localhost:3000. For production use `npm run build`, `npm run check` and `npm start`. Vercel uses the default Next.js preset at the repository root.
 
-## Run
+## Catalogue and commerce
 
-Use Node 22 or 24 and npm. Run `npm ci`, then `npm run dev`. For a production check run `npm run build`, `npm run check` and `npm start`. Vercel can use the Next.js preset and default build settings at the repository root.
+The skincare line includes a cleanser bar, serum and barrier repair night cream. Colour cosmetics are an additional concept range. Replace the illustrative catalogue in app/data.ts with approved names, prices, shades, directions and substantiated claims before launch. The campaign photographs are generated artwork, and packaging is conceptual.
 
-## Enquiries
+Bags are stored in this browser under after-all. No payment or order submission is enabled. Connect a commerce provider before opening sales. Validate price, variant and stock on the server and redirect to the provider's hosted checkout. Confirm orders only after verifying the provider's payment notification.
 
-Before accepting real enquiries, set NEXT_PUBLIC_CONTACT_EMAIL to a monitored mailbox and redeploy. The default hello@afterform.studio is an unverified concept address. Without ENQUIRY_WEBHOOK_URL, the form prepares a mailto draft and shows a copyable version. The visitor must send the email.
+## Interactive models
 
-For direct submissions, set ENQUIRY_WEBHOOK_URL in Vercel to a private HTTPS endpoint accepting JSON with name, email and brief strings. Return a 2xx response only after accepting the submission. The server times out after eight seconds. Configure rate limits and spam controls at the hosting provider or endpoint before launch. Test delivery with your actual inbox and review all brand and portfolio copy before commercial use.
+app/model.ts builds the packaging and studio reflection maps locally. The renderer loads when the viewer approaches the viewport and rests while stationary. Visitors can rotate the pack by dragging or with arrow keys. Reduced motion disables automatic camera travel and pointer following. The WebP product views in public are renders of the same models for loading and devices without WebGL 2.
+
+## Browser checks
+
+Inspect the home page and the scroll transition, then cycle through the exhibition. Filter the collection by Colour, open Midnight Muse, select Poppy and add to bag. Increase quantity, reload and confirm the shade, count and subtotal persist. Remove the item. Check the menu and search at phone width. Visit every product and test a keyboard rotation, then reload without WebGL to inspect the static fallback.
