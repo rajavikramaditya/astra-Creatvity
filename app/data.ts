@@ -22,12 +22,12 @@ export const products: Product[] = [
   {
     id: "first-light",
     name: "First Light",
-    type: "Cleanser Bar",
-    size: "85 g",
+    type: "Liquid Facial Cleanser",
+    size: "120 ml",
     price: 690,
-    copy: "An ivory cleansing bar that turns to a soft, fine lather in the palm of your hand.",
+    copy: "A liquid gel cleanser that turns to a soft, fine lather in the palm of your hand.",
     ritual:
-      "Work the bar between wet palms. Massage the lather onto your face, rinse and let the bar dry.",
+      "Pump into wet hands. Massage gently over damp skin, then rinse well.",
   },
   {
     id: "night-fall",

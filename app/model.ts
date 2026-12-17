@@ -45,7 +45,7 @@ export function mount(
   p: Product,
   tone: string,
   hero: boolean,
-  onReady: () => void,
+  onReady: () => void, black:HTMLImageElement, white:HTMLImageElement,
 ) {
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -135,52 +135,85 @@ export function mount(
       m,
     );
   }
-  function print(r: number, y: number, h: number, flat = false) {
-    const ink = painted((c) => {
-      c.fillStyle =
-        flat || (tone && p.id !== "midnight-muse") ? "#3c1014" : "#fff1d9";
-      c.textAlign = "center";
-      c.font = "88px Times New Roman";
-      c.fillText("A F T E R  A L L", 512, h > 1 ? 145 : 266, 880);
-      if (h > 1) {
-        c.font = "52px Arial";
-        c.fillText(p.name.toUpperCase().split("").join(" "), 512, 314, 850);
-        c.font = "35px Arial";
-        c.fillText(p.type.toUpperCase(), 512, 375);
-        c.font = "32px Arial";
-        c.fillText(p.size.toUpperCase(), 512, 480);
+  const wash = p.id === "first-light", jar = p.id === "night-fall", serum = p.id === "second-skin";
+  const lid = new T.Group();
+  model.add(lid);
+  const porcelain = new T.MeshPhysicalMaterial({color:0xffe6ca,roughness:.33,clearcoat:.32});
+  const coral = new T.MeshStandardMaterial({color:0xf05434});
+  function print(r:number,y:number,h:number){
+    const light=wash || (tone && p.id!=="midnight-muse");
+    const ink=painted(c=>{
+      const aspect=r*2/h;
+      c.canvas.height=Math.round(1024/aspect);
+      const H=c.canvas.height;
+      c.fillStyle=light?"#2e1314":"#fff3db";
+      c.textAlign="center";
+      const w=Math.min(560,H*.69);
+      c.drawImage(light?black:white,512-w/2,H*.04,w,w*.57);
+      if(p.id==="midnight-muse") return;
+      function line(txt:string,size:number,offset:number){
+        c.font=size+"px Arial";
+        c.fillText(txt,512,H*offset,870);
       }
+      c.font=Math.min(119,H*.18)+"px Times New Roman";
+      c.fillText(p.name,512,H*.62,800);
+      line(p.type.toUpperCase(),Math.min(54,H*.094),.76);
+      line((wash?"01   CLEANSE   /   AM + PM":serum?"02   PRESS   /   AM + PM":jar?"03   SEAL   /   PM":"AFTER ALL   /   COLOUR")+"     •     "+p.size,Math.min(45,H*.08),.95);
     });
-    ink.anisotropy = 4;
-    const label = mesh(
-      flat
-        ? new T.PlaneGeometry(1.75, 0.84)
-        : new T.CylinderGeometry(
-            r + 0.006,
-            r + 0.006,
-            h,
-            80,
-            1,
-            true,
-            -1.02,
-            2.04,
-          ),
-      new T.MeshBasicMaterial({
-        map: ink,
-        transparent: true,
-        depthWrite: false,
-      }),
-      y,
-    );
-    if (flat) label.position.z = 0.42;
-    label.renderOrder = 5;
+    ink.anisotropy=8;
+    function wrap(texture:T.Texture,angle:number){
+      mesh(new T.CylinderGeometry(r+.009,r+.009,h,80,1,true,angle-1,2),
+        new T.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false}),y).renderOrder=5;
+    }
+    wrap(ink,0);
+    if(!tone)wrap(painted(c=>{
+      c.textAlign="center";c.fillStyle=light?"#311012":"#ffeede";
+      c.font="48px Arial";
+      [p.name.toUpperCase(),...p.ritual.match(/.{1,30}(?:\s|$)/g)!,p.size].forEach((l,i)=>c.fillText(l,512,70+i*77,850))
+    }),Math.PI)
   }
-  if (p.id === "first-light") {
-    mesh(
-      new RoundedBoxGeometry(2.7, 1.94, 0.83, 8, 0.29),
-      new T.MeshStandardMaterial({ color: 0xffe3bb, roughness: 0.48 }),
-    );
-    print(1, 0, 0.8, true);
+  function movable(start:number){
+    model.children.slice(start).forEach(o=>lid.add(o));
+  }
+  if(wash || serum){
+    const r=wash?.64:.765, top=wash?.66:.13;
+    turn([[0,-1.79],[r-.12,-1.79],[r-.03,-1.77],[r,-1.7],[r,top],[r-.012,top+.07],[r-.05,top+.14],[r-.15,top+.2],[.37,top+.23],[.33,top+.27],[.33,top+.42],[.28,top+.42],[.28,top+.21],[0,top+.18]],wash?porcelain:glass);
+    if(serum){
+      turn([[0,-1.64],[.61,-1.64],[.685,-1.58],[.696,.09],[.685,.13],[0,.13]],fill);
+      ring(.342,.41,.05,metal);
+    }
+    print(r,wash?-.49:-.705,wash?1.93:1.54);
+    if(wash){
+      ring(.389,.94,.34,dark);ring(.393,.95,.045,metal);
+      ring(.16,1.28,.31,metal);
+      const start=model.children.length;
+      ring(.28,1.52,.21,dark);
+      mesh(new RoundedBoxGeometry(1.19,.14,.39,5,.06),dark,1.717).position.x=.33;
+      mesh(new RoundedBoxGeometry(.16,.15,.23,4,.04),dark,1.61).position.x=.842;
+      movable(start);
+    }else{
+      const start=model.children.length;
+      ring(.437,.505,.457,metal); ring(.44,.536,.032,coral);
+      turn([[0,.95],[.255,.95],[.236,1.03],[.212,1.09],[.211,1.56],[.20,1.64],[.16,1.71],[.103,1.758],[0,1.78]],porcelain);
+      turn([[0,-1.36],[.048,-1.36],[.05,-1.23],[.095,-1.12],[.095,.52],[0,.52]],glass);
+      ring(.064,-1.1,1.3,new T.MeshPhysicalMaterial({color:0xffad61,clearcoat:1}));
+      movable(start);
+    }
+  } else if(jar){
+    ring(1.26,-.64,.96,fill);
+    turn([[0,-.81],[1.21,-.81],[1.32,-.78],[1.365,-.69],[1.365,.16],[1.34,.23],[1.25,.25],[1.25,.34],[1.19,.34],[1.19,.18]],glass);
+    ring(1.32,.212,.039,metal);
+    print(1.365,-.245,.83);
+    const cream=turn([[0,.57],[.17,.48],[.41,.405],[.78,.37],[1.18,.336],[1.19,.32]],porcelain);
+    const pos=cream.geometry.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),z=pos.getZ(i),r=Math.hypot(x,z);
+      pos.setY(i,pos.getY(i)+.08*r*(1.2-r)*Math.sin(4*Math.atan2(x,z)+r*7))
+    }
+    cream.geometry.computeVertexNormals();
+    const start=model.children.length;
+    ring(1.347,.26,.54,dark);ring(1.35,.27,.036,metal);ring(1.19,.8,.025,metal);
+    movable(start);
   } else if (p.id === "midnight-muse") {
     ring(0.41, -1.84, 1.65, dark);
     ring(0.42, -0.27, 0.105, metal);
@@ -304,7 +337,7 @@ export function mount(
     last = 0,
     progress = 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const broad = ["first-light", "night-fall", "soft-focus"].includes(p.id);
+  const broad = ["night-fall", "soft-focus"].includes(p.id);
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
@@ -321,19 +354,19 @@ export function mount(
     raf = 0;
     if (!visible) return;
     const scroll =
-      hero && !reduced
+      (hero || canvas.closest(".display")) && !reduced
         ? Math.min(
             1,
             Math.max(
               0,
-              -canvas.closest("section")!.getBoundingClientRect().top /
-                innerHeight,
+              -canvas.closest("section,.display")!.getBoundingClientRect().top /
+                (innerHeight*.69),
             ),
           )
         : 0;
     const yaw = drag + x * 0.35,
-      tilt = (hero ? -0.27 : -0.11) + x * 0.06 + scroll * 1.08;
-    const pitch = (broad ? 0.26 : -0.045) + y * 0.16;
+      tilt = (hero ? -0.27 : -0.11) + x * 0.06 + scroll * .27;
+    const pitch = (broad ? 0.26 : 0.025) + y * 0.16;
     const delta =
       Math.abs(root.rotation.y - yaw) +
       Math.abs(root.rotation.z - tilt) +
@@ -345,13 +378,17 @@ export function mount(
     root.rotation.x += (pitch - root.rotation.x) * k;
     root.rotation.z += (tilt - root.rotation.z) * k;
     progress += (scroll - progress) * k;
+    const reveal=Math.min(1,progress*1.2);
+    lid.position.y=wash?-.19*Math.sin(reveal*Math.PI):reveal*(jar?1.22:2.08);
+    lid.rotation.y=wash?0:reveal*2.4;
+    model.position.y=wash?0:-lid.position.y*.5;
     const distance =
       Math.max(broad ? 7 : 8.55, (broad ? 6.5 : 4.65) / camera.aspect) *
-      (1 - progress * 0.075);
+      (1 + progress * (serum?.48:jar?.16:0));
     camera.position.set(
-      Math.sin(progress * 1.65) * distance,
-      progress * 1.7,
-      Math.cos(progress * 1.65) * distance,
+      Math.sin(progress * .58) * distance,
+      progress * (jar?3:1.2),
+      Math.cos(progress * .58) * distance,
     );
     camera.lookAt(0, progress * 0.045, 0);
     scene.environmentRotation.y = progress * 0.89 + x * 0.16;

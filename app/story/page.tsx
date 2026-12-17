@@ -30,17 +30,17 @@ export default function Story() {
           </h2>
           <p>
             We built the collection around the way one texture gives way to
-            another. A solid cleanser becomes lather. A drop of serum disappears
+            another. A liquid gel becomes lather. A drop of serum disappears
             into a veil. A scoop of cream leaves a soft finish.
           </p>
-          <Link className="under" href="/#ritual">
+          <Link className="under" href="/ritual">
             Meet the ritual <Arrow />
           </Link>
         </div>
       </section>
       <section className="final">
         <h2>
-          Beauty in <em>Every</em> Dimension
+          Beyond the <em>Surface</em>
         </h2>
         <Link href="/collection" className="cta">
           Explore the collection <Arrow />
