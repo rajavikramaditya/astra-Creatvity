@@ -855,28 +855,78 @@ details {
 .hero .viewer img {
   object-fit: contain;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    @keyframes refocus {
-      to {
-        scale: 1.15;
-        translate: 0 -3%;
-      }
-    }
-    @keyframes float {
-      to {
-        translate: 0 -6vh;
-        opacity: 0.15;
-      }
-    }
-    .hero .viewer canvas,
-    .lead {
-      animation: refocus both linear;
-      animation-timeline: scroll(root);
-      animation-range: 0 72svh;
-    }
-    .lead {
-      animation-name: float;
-    }
-  }
+.brand img{width:clamp(72px,6.8vw,105px)}
+.opening{height:170svh}
+.hero{background-size:cover;background-position:68% 50%}
+.hero .viewer{top:10%;height:79%;left:48%;width:46%}
+.hero .viewer img{transform:rotate(14deg)}
+.lead{left:6.5%}
+.lead h1{font-size:min(9.6vw,15svh);margin-top:3.6vh;line-height:.88}
+.lead em{padding:0}
+.lead small,.lesson>small,.direction>small:first-child{display:inline-flex;align-items:center;gap:12px}
+.lead small:before,.lesson>small:before,.direction>small:first-child:before{content:"";width:7px;height:7px;border-radius:100%;background:#f0613f}
+.selector a{font-size:24px}
+.trio h2,.intro h1,.intro h2,.lesson h2,.direction h2{margin:24px 0 40px}
+.intro{padding:7vw;text-align:center}
+.intro p{max-width:52ch;margin:auto}
+.chapter,.lab{height:175svh;position:relative}
+.frame,.bench{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:54% 46%;align-items:center;overflow:hidden}
+.study,.micro{height:100%;position:relative;overflow:hidden}
+.study>img,.micro>img,.lens>*{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.study>img{filter:brightness(.85)}
+.study .viewer{filter:drop-shadow(8px 26px 20px #30000660);height:90%;top:5%}
+.direction,.lesson{padding:5vw 6vw}
+.direction h2{font-size:9vw}
+.direction h2 em{color:#f0613f}
+.direction h3{margin-bottom:12px}
+.direction p,.lesson p{max-width:39ch;margin-top:1.5em;line-height:1.7}
+.step1 .frame{background:#451016;color:var(--cream);grid-template-columns:46% 54%}
+.step1 .study,.glossary:nth-child(odd)>img{order:2}
+.step0{background:#f7e2d5}
+.bench{background:#210907;color:var(--cream)}
+.micro>img{object-position:50% 36%}
+.lens{position:absolute;bottom:7%;right:6%;width:min(55%,48svh);border-radius:50%;aspect-ratio:1;overflow:hidden;border:1px solid #ffefdb;box-shadow:0 12px 60px #2e090966}
+.lens canvas{opacity:0}
+.lesson input{width:100%;accent-color:#ff7959;cursor:ew-resize;margin:26px 0 6px}
+.lesson p{min-height:5.2em}
+.lesson .note{margin-bottom:0}
+.ends{display:flex;justify-content:space-between}
+.ends small{font-size:9px}
+.lab>span{position:absolute;top:0}
+.glossary h2{font-size:5vw}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+ .chapter{view-timeline:--pack}
+ .study>img{animation:macro linear both;animation-timeline:--pack;animation-range:contain 0% contain 100%}
+ @keyframes macro{to{transform:scale(1.32) rotate(7deg)}}
+}}
+@media(max-width:730px),(max-aspect-ratio:4/5){
+ .brand img{width:65px}
+ .hero .viewer{width:96%;left:2%;top:38%;height:51%}
+ .hero{background-position:74% center}
+ .lead h1{font-size:min(15vw,8.5svh);margin-top:1.6svh}
+ .lead br:first-of-type{display:block}
+ .lead small,.direction small{font-size:9px}
+ .selector a{font-size:18px}
+ .selector small{display:none}
+ .frame,.step1 .frame,.bench{grid-template-columns:100%;grid-template-rows:52% 48%}
+ .step1 .study,.glossary:nth-child(odd)>img{order:0}
+ .direction,.lesson{padding:4vw 7vw}
+ .direction h2,.lesson h2,.glossary h2{font-size:11vw;margin:10px 0 14px}
+ .direction h3{font-size:23px;margin:0 0 4px}
+ .direction p,.lesson p{font-size:14px;line-height:1.4;margin:10px 0}
+ .direction .under,.lesson .under{margin-top:7px}
+ .bench{grid-template-rows:46% 54%}
+ .lesson input{margin:2px 0}
+ .lesson .note{margin:9px 0;font-size:11px}
+ .lesson p{min-height:4.2em}
+ .intro{padding:60px 6vw}
+ .micro>img{object-position:50% 27%}
+ .trio .shelf{grid-template-columns:1fr}
+}
+@media(max-height:710px),(prefers-reduced-motion:reduce){
+ .chapter,.lab,.opening{height:auto;min-height:0}
+ .frame,.bench{height:auto;display:flex;flex-direction:column;align-items:stretch}
+ .study,.micro{height:65svh;min-height:320px;order:0!important}
+ .direction,.lesson{padding:45px 7vw}
 }

@@ -22,13 +22,13 @@ export function Viewer({
       ([item]) => {
         if (!item.isIntersecting) return;
         obs.disconnect();
-        import("./model")
-          .then(({ mount }) => {
+        Promise.all([import("./model"), ...["mark","ivory"].map(name=>{const img=new Image(); img.src="/"+name+".svg"; return img.decode().then(()=>img)})] as const)
+          .then(([{ mount },black,white]) => {
             if (
               active &&
               el.getContext("webgl2", { alpha: true, antialias: true })
             )
-              stop = mount(el, product, tone, hero, () => setReady(true));
+              stop = mount(el, product, tone, hero, () => setReady(true),black,white);
           })
           .catch(fallback);
       },
@@ -47,7 +47,7 @@ export function Viewer({
     <div className={"viewer " + (ready ? "loaded" : "")}>
       <img
         alt={product.name + " " + product.type}
-        src={"/" + (hero ? "hero-" : "") + product.id + ".webp"}
+        src={"/" + product.id + ".webp"}
       />
       <canvas
         tabIndex={ready ? 0 : -1}

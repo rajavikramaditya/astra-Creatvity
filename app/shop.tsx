@@ -66,7 +66,8 @@ export function Shop({ children }: { children: React.ReactNode }) {
   const links = (
     <>
       <Link href="/collection">Shop</Link>
-      <Link href="/#ritual">The Ritual</Link>
+      <Link href="/ritual">The Ritual</Link>
+      <Link href="/science">Skin Science</Link>
       <Link href="/story">Our Story</Link>
     </>
   );
@@ -86,7 +87,7 @@ export function Shop({ children }: { children: React.ReactNode }) {
           </svg>
         </button>
         <Link href="/" className="brand">
-          AFTER ALL
+          <img width="92" alt="After All" src={route==="/" ? "/ivory.svg":"/mark.svg"}/>
         </Link>
         <div className="actions">
           <button aria-label="Search" onClick={() => open(false)}>
@@ -157,28 +158,11 @@ export function Shop({ children }: { children: React.ReactNode }) {
       </main>
       <footer>
         <div className="mark">
-          <svg
-            viewBox="0 0 102 62"
-            width="98"
-            fill="currentColor"
-            aria-label="After All"
-          >
-            <path
-              d="M2 60 22 2 42 60M11 31H101"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              fill="none"
-            />
-            <text x="34" y="25" fontSize="23" letterSpacing="2">
-              FTER
-            </text>
-            <text x="47" y="59" fontSize="24">
-              LL.
-            </text>
-          </svg>
+          <img width="90" src="/ivory.svg" alt="After All"/>
         </div>
         <nav>
           {links}
+          <Link href="/ingredients">Ingredients</Link>
           <Link href="/bag">Shopping Bag</Link>
         </nav>
         <small>© AFTER ALL 2026</small>
